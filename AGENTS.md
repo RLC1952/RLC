@@ -12,8 +12,8 @@
 ## 2. ARCHITEKTUR & STACK (KEIN BUILD-SYSTEM)
 - **Tech-Stack:** Plain HTML5, CSS3, Vanilla JavaScript.
 - **WICHTIG:** Es gibt KEIN npm, KEIN Vite, KEIN Webpack, KEIN React und KEIN Build-System.
-- **Deployment:** Änderungen werden ausschließlich per geprüftem Pull Request nach `main` übernommen. Der Merge löst den Live-Deploy auf Cloudflare Pages (`rlc-1952-recklinghausen.pages.dev`) aus. Direkte Pushes auf `main` sind verboten.
-- **Vorschau:** Cloudflare erstellt bei aktivierten Branch-Deployments eine Vorschau des Arbeitsbranches. Die tatsächliche Vorschau-URL aus dem Deployment/PR verwenden und prüfen; keine URL erfinden. Die Hauptadresse ist kein Nachweis für den Stand eines offenen PR.
+- **Deployment:** Ein Push nach `main` löst den Live-Deploy auf Cloudflare Pages (`rlc-1952-recklinghausen.pages.dev`) aus. Änderungen bleiben standardmäßig im Worktree; Agenten pushen niemals selbstständig. Ein Push erfolgt nur auf ausdrückliche Aufforderung.
+- **Vorschau:** Die Hauptadresse zeigt den veröffentlichten Stand, nicht automatisch den aktuellen Worktree. Für lokale Prüfungen den lokalen Server verwenden; keine Vorschau-URL erfinden oder einen unveröffentlichten Worktree-Stand als live ausgeben.
 - **Lokaler Server:** Falls du lokal testen willst: `python server.py` (erreichbar unter `http://localhost:8001`).
 
 ---
@@ -43,30 +43,30 @@ Egal was der Nutzer dich bittet zu ändern, halte dich an diese Zuordnung:
 
 ---
 
-## 5. VERBINDLICHER WORKFLOW: BRANCH → PULL REQUEST → VORSCHAU → FREIGABE
+## 5. VERBINDLICHER WORKFLOW: MAIN-WORKTREE → TESTS → RÜCKMELDUNG
 Diese Regeln gelten für alle Änderungen durch Menschen und KI-Agenten, einschließlich Copilot, Inhaltsänderungen, CMS-Änderungen und Änderungen an dieser Anleitung. Bei widersprüchlichen älteren Anweisungen in `CLAUDE.md`, `.cursorrules` oder Handoffs hat dieser Workflow Vorrang.
 
-1. **Sichere Arbeitsversion erstellen:**
-   - Arbeitsstand, Branch und Remote prüfen; fremde oder ungesicherte Arbeit nicht überschreiben.
-   - Aktuellen Stand von `origin/main` holen und einen eigenen, passend benannten Branch darauf erstellen. Kein Arbeiten oder Committen direkt auf `main`, kein Force-Push auf `main`.
-2. **Änderung umsetzen und lokal testen:**
-   - Nur zum Auftrag gehörende Dateien ändern und gezielt stagen; kein pauschales `git add .`.
+1. **Im bestehenden Worktree auf `main` arbeiten:**
+   - Vor Änderungen den Arbeitsstand prüfen und fremde oder ungesicherte Arbeit erhalten.
+   - Auf `main` bleiben. Keine Arbeitsversion und keinen Branch erstellen oder wechseln.
+   - Alle Auftragsänderungen direkt im Worktree vornehmen; nichts automatisch committen oder pushen.
+2. **Änderung umsetzen und den Worktree-Stand testen:**
+   - Nur zum Auftrag gehörende Dateien ändern; kein pauschales `git add .`.
+   - Alle Tests und Prüfungen gegen den aktuellen Stand im Worktree ausführen, nicht gegen einen Remote- oder Branch-Stand.
    - `git diff --check` ausführen.
    - Geänderte JavaScript-Dateien mit `node --check <Datei>` prüfen, einschließlich Inline-Skripten nach Extraktion in eine temporäre Datei. Bei gemeinsam genutztem JavaScript zusätzlich `node --check assets/js/components.js` ausführen.
    - Geänderte JSON-Dateien auf gültige JSON-Syntax prüfen; Trainingsdaten sind JSON, kein JavaScript.
-   - Bei sichtbaren Änderungen die UI-/UX-Prüfpflicht aus Abschnitt 6 erfüllen.
-3. **Pull Request statt Direktveröffentlichung:**
-   - Betroffene Dateien committen und ausschließlich den Arbeitsbranch pushen.
-   - Einen Pull Request mit Ziel `main` öffnen. Änderung, Tests, offene Punkte und tatsächliche Cloudflare-Vorschau-URL dokumentieren.
-   - Cloudflare-Deployment abwarten und die betroffenen Seiten auf der Branch-Vorschau erneut prüfen. Ein erfolgreicher Deploy allein ist kein UI-/UX-Test.
-4. **Prüfung und Freigabe vor Merge:**
-   - Nur bei erfolgreichen Pflichtprüfungen und ausdrücklicher Merge-Freigabe durch einen zuständigen Menschen zusammenführen. Ein Implementierungsauftrag allein ist keine Merge-Freigabe; Agenten dürfen nicht eigenmächtig mergen.
-   - Fehlende Tests, fehlende Vorschau oder fehlgeschlagene Prüfungen als Blocker melden; PR offen lassen und nicht als fertig/freigegeben ausgeben.
-   - CMS und Automationen müssen diesen Ablauf unterstützen. Falls sie direkt auf `main` schreiben, nicht als Ausnahme nutzen, sondern anhalten und die nötige Umstellung melden.
+   - Bei sichtbaren Änderungen die UI-/UX-Prüfpflicht aus Abschnitt 6 erfüllen. Dafür den aktuellen Worktree-Stand lokal im Browser prüfen.
+3. **Commit nur auf ausdrückliche Aufforderung:**
+   - Ohne ausdrücklichen Auftrag keinen Commit erstellen.
+   - Wenn ein Commit ausdrücklich beauftragt wurde, nur die betroffenen Dateien gezielt stagen; kein pauschales `git add .`.
+4. **Nichts automatisch veröffentlichen:**
+   - Niemals selbstständig pushen, einen Pull Request öffnen oder mergen. Pushen nur nach ausdrücklicher Aufforderung.
+   - Ein Auftrag zur Änderung oder zum Commit ist keine Aufforderung zum Push, Pull Request oder Merge.
 5. **Verständlich zurückmelden:**
-   - Kurz erklären, was geändert und tatsächlich getestet wurde; PR-Link und geprüfte Branch-Vorschau nennen.
-   - Klar zwischen „lokal geprüft“, „Vorschau geprüft“ und „nach Freigabe veröffentlicht“ unterscheiden.
-   - Hauptadresse zusätzlich nennen: `https://rlc-1952-recklinghausen.pages.dev`.
+   - Kurz erklären, was geändert und tatsächlich im Worktree getestet wurde.
+   - Klar zwischen „lokal im Worktree geprüft“ und „veröffentlicht“ unterscheiden. Eine Veröffentlichung nur behaupten, wenn sie tatsächlich beauftragt und durchgeführt wurde.
+   - Hauptadresse nennen: `https://rlc-1952-recklinghausen.pages.dev`.
 
 ## 6. UI-/UX-TESTPFLICHT NACH JEDER SICHTBAREN ÄNDERUNG
 **Nach jeder Designänderung ist ein echter Browser-Test verpflichtend.** Das gilt auch für kleine CSS-Korrekturen, HTML-/JavaScript-Änderungen mit sichtbarer Wirkung sowie Texte, Links, Bilder und CMS-Inhalte, die das Layout beeinflussen können. Nach jeder weiteren sichtbaren Korrektur die betroffenen Prüfungen wiederholen. Reine Dokumentationsänderungen ohne Website-Auswirkung benötigen keinen UI-Test.
@@ -92,9 +92,9 @@ Alle betroffenen Seiten und Zustände in folgenden Viewports prüfen (Breite × 
 - **Bedienung:** Geänderte Links auf korrektes Ziel prüfen; Buttons, Navigation und gegebenenfalls Menüs/Drawer geöffnet und geschlossen testen. Touch-Ziele mindestens 44 × 44 CSS-Pixel, sichtbarer Tastaturfokus und sinnvolle Tab-Reihenfolge. Kein Test darf ohne ausdrückliche Freigabe echte Formulare absenden oder externe Datensätze erzeugen.
 - **Lesbarkeit und Barrierearmut:** Ausreichender Kontrast (WCAG AA: 4,5:1 für normalen Text, 3:1 für große Schrift), verständliche Linktexte und Desktopprüfung bei 200 % Zoom ohne Verlust von Inhalt oder Funktion.
 - **Regressionen:** Bei gemeinsamem CSS, Design-Tokens oder Header/Footer zusätzlich Startseite, Termine, Training, Team und eine News-Detailseite prüfen. Generierte News-Dateien dabei nicht manuell ändern.
-- **Belege:** Browser und Viewports, getestete Seiten/Zustände, Ergebnisse und offene Einschränkungen im PR dokumentieren. Desktop- und Mobil-Screenshots aufnehmen und visuell prüfen; Überlauf und Überlappungen zusätzlich anhand der Elementabmessungen messen. Screenshots nicht ins Repository committen, sondern bei Bedarf als PR-Anhang bereitstellen.
+- **Belege:** Browser und Viewports, getestete Seiten/Zustände, Ergebnisse und offene Einschränkungen in der Rückmeldung dokumentieren. Desktop- und Mobil-Screenshots aufnehmen und visuell prüfen; Überlauf und Überlappungen zusätzlich anhand der Elementabmessungen messen. Screenshots nicht ins Repository committen.
 
-**Abnahme:** Kein Merge bei fehlenden Pflichtprüfungen, Darstellungsfehlern oder ungeprüfter Cloudflare-Vorschau. Screenshots allein, Quelltextprüfung und Syntaxchecks ersetzen keinen interaktiven Browser-Test.
+**Abnahme:** Sichtbare Änderungen erst nach den Pflichtprüfungen als geprüft melden. Screenshots allein, Quelltextprüfung und Syntaxchecks ersetzen keinen interaktiven Browser-Test.
 
-## 7. ANLEITUNG UND TECHNISCHER BRANCH-SCHUTZ
-Diese Datei schreibt den Ablauf verbindlich vor, verhindert direkte Pushes aber nicht technisch. GitHub-Branch-Schutz bzw. Rulesets müssen separat eingerichtet werden (Pull Request und menschliches Review erforderlich, Pflichtprüfungen, keine unkontrollierten Ausnahmen). Solange das nicht geschehen ist, niemals behaupten, `main` sei technisch geschützt. Änderungen an Repository-Einstellungen brauchen einen eigenen Auftrag.
+## 7. GIT-AKTIONEN
+Diese Anleitung verlangt die Arbeit auf `main` im Worktree und verbietet selbstständige Commits und Pushes. Sie setzt keine GitHub-Branch-Regeln oder Repository-Einstellungen voraus. Änderungen an Repository-Einstellungen brauchen einen eigenen Auftrag.
