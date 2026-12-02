@@ -1,5 +1,25 @@
 window.newsData = [
     {
+        "url": "https://www.rlc1952.de/rlc.php?id=0-0000-0-10247",
+        "id": "10247",
+        "title": "BILDER VOM WINTERSPORTFEST 2026",
+        "date": "2. Dezember 2026",
+        "content_html": "<div class=\"preView\"><img alt=\"\" src=\"news_assets/10247/wintersportfest-2026-01.jpg\"/></div><p>Auf der Fotoseite sind einige Bilder des diesjährigen Wintersportsfests verfügbar.</p><p><a href=\"/pages/gallery.html\" target=\"_blank\" rel=\"noopener\">Bildergalerie</a></p>",
+        "content_text": "Auf der Fotoseite sind einige Bilder des diesjährigen Wintersportfests verfügbar.",
+        "images": [
+            {
+                "remote": "https://www.rlc1952.de/news_assets/10247/wintersportfest-2026-01.jpg",
+                "local": "news_assets/10247/wintersportfest-2026-01.jpg"
+            }
+        ],
+        "links": [
+            {
+                "text": "Bildergalerie",
+                "url": "/pages/gallery.html"
+            }
+        ]
+    },
+    {
         "url": "https://www.rlc1952.de/rlc.php?id=0-0000-0-10246",
         "id": "10246",
         "title": "WETTKAMPFKOLLEKTION WIEDER VERFÜGBAR",
@@ -463,15 +483,6 @@ window.newsData = [
         "date": "08. März 2026",
         "content_html": "<p class=\"detailViewTop\"><b>43. Offene Stadtmeisterschaften</b></p>",
         "content_text": "43. Offene Stadtmeisterschaften",
-        "images": []
-    },
-    {
-        "url": "https://www.rlc1952.de/rlc.php?id=0-0000-0-10209",
-        "id": "10209",
-        "title": "9. SPARKASSEN ABENDLAUF, 28.08.2026",
-        "date": "08. März 2026",
-        "content_html": "<p class=\"detailViewTop\"><b>9. Sparkassen Abendlauf</b></p>",
-        "content_text": "9. Sparkassen Abendlauf",
         "images": []
     }
 ];

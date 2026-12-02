@@ -1,5 +1,25 @@
 [
   {
+    "url": "https://www.rlc1952.de/rlc.php?id=0-0000-0-10247",
+    "id": "10247",
+    "title": "BILDER VOM WINTERSPORTFEST 2026",
+    "date": "2. Dezember 2026",
+    "content_html": "<div class=\"preView\"><img alt=\"\" src=\"news_assets/10247/wintersportfest-2026-01.jpg\"/></div><p>Auf der Fotoseite sind einige Bilder des diesjährigen Wintersportsfests verfügbar.</p><p><a href=\"/pages/gallery.html\" target=\"_blank\" rel=\"noopener\">Bildergalerie</a></p>",
+    "content_text": "Auf der Fotoseite sind einige Bilder des diesjährigen Wintersportfests verfügbar.",
+    "images": [
+      {
+        "remote": "https://www.rlc1952.de/news_assets/10247/wintersportfest-2026-01.jpg",
+        "local": "news_assets/10247/wintersportfest-2026-01.jpg"
+      }
+    ],
+    "links": [
+      {
+        "text": "Bildergalerie",
+        "url": "/pages/gallery.html"
+      }
+    ]
+  },
+  {
     "url": "https://www.rlc1952.de/rlc.php?id=0-0000-0-10246",
     "id": "10246",
     "title": "WETTKAMPFKOLLEKTION WIEDER VERFÜGBAR",
