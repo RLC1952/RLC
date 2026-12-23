@@ -1,5 +1,20 @@
 window.newsData = [
     {
+        "url": "https://www.rlc1952.de/rlc.php?id=0-0000-0-10249",
+        "id": "10249",
+        "title": "WEIHNACHTSGRÜẞE",
+        "date": "23. Dezember 2026",
+        "category": "Vereinsnews",
+        "content_html": "<div class=\"preView\"><img alt=\"Weihnachtspostkarte mit Tannenbaum und Schriftzug Frohe Weihnachten\" src=\"assets/images/weihnachten-postkarte.svg\"/></div><p><strong>Liebe Mitglieder, Eltern und Freunde des RLC,</strong></p><p>zum Jahresende blicken wir dankbar auf sportliche Erfolge, schöne Begegnungen und das Engagement zurück, das unseren Verein ausmacht. Unsere Kinder und Jugendlichen, aber auch die Erwachsenen, haben das Vereinsleben mit Freude, Einsatz und Teamgeist geprägt.</p><p>Im Namen des gesamten Vorstandsteams danken wir unseren Trainerinnen und Trainern, allen Helferinnen und Helfern sowie den Eltern und Vereinsmitgliedern, die den RLC tatkräftig unterstützen. Wir freuen uns sehr, dass im Laufe des Jahres neue Mitglieder zu uns gestoßen sind und unseren Verein bereichern.</p><p>Am 31. Dezember klingt das Jahr mit dem Silvesterlauf sportlich aus. Mit Vorfreude blicken wir bereits auf das Jahr 2027: Eine neue Saison und zwei besondere Jubiläen stehen bevor. Der RLC wird 75 Jahre alt und das Stadion Hohenhorst feiert sein 50-jähriges Bestehen.</p><p>Der gesamte Vorstand des RLC 1952 e.V. wünscht euch und euren Familien frohe Weihnachten, erholsame Feiertage und einen guten Start ins neue Jahr!</p>",
+        "content_text": "Liebe Mitglieder, Eltern und Freunde des RLC,\n\nzum Jahresende blicken wir dankbar auf sportliche Erfolge, schöne Begegnungen und das Engagement zurück, das unseren Verein ausmacht. Unsere Kinder und Jugendlichen, aber auch die Erwachsenen, haben das Vereinsleben mit Freude, Einsatz und Teamgeist geprägt.\n\nIm Namen des gesamten Vorstandsteams danken wir unseren Trainerinnen und Trainern, allen Helferinnen und Helfern sowie den Eltern und Vereinsmitgliedern, die den RLC tatkräftig unterstützen. Wir freuen uns sehr, dass im Laufe des Jahres neue Mitglieder zu uns gestoßen sind und unseren Verein bereichern.\n\nAm 31. Dezember klingt das Jahr mit dem Silvesterlauf sportlich aus. Mit Vorfreude blicken wir bereits auf das Jahr 2027: Eine neue Saison und zwei besondere Jubiläen stehen bevor. Der RLC wird 75 Jahre alt und das Stadion Hohenhorst feiert sein 50-jähriges Bestehen.\n\nDer gesamte Vorstand des RLC 1952 e.V. wünscht euch und euren Familien frohe Weihnachten, erholsame Feiertage und einen guten Start ins neue Jahr!",
+        "images": [
+            {
+                "remote": "https://rlc-1952-recklinghausen.pages.dev/assets/images/weihnachten-postkarte.svg",
+                "local": "assets/images/weihnachten-postkarte.svg"
+            }
+        ]
+    },
+    {
         "url": "https://www.rlc1952.de/rlc.php?id=0-0000-0-10247",
         "id": "10247",
         "title": "BILDER VOM WINTERSPORTFEST 2026",
@@ -474,15 +489,6 @@ window.newsData = [
         "date": "08. März 2026",
         "content_html": "<p class=\"detailViewTop\"><b>39. Recklinghäuser Silvesterlauf</b></p>",
         "content_text": "39. Recklinghäuser Silvesterlauf",
-        "images": []
-    },
-    {
-        "url": "https://www.rlc1952.de/rlc.php?id=0-0000-0-10210",
-        "id": "10210",
-        "title": "43. OFFENE STADTMEISTERSCHAFTEN, 19.09.2026",
-        "date": "08. März 2026",
-        "content_html": "<p class=\"detailViewTop\"><b>43. Offene Stadtmeisterschaften</b></p>",
-        "content_text": "43. Offene Stadtmeisterschaften",
         "images": []
     }
 ];

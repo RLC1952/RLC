@@ -20,7 +20,7 @@
         rel="stylesheet" />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
-    <script src="../assets/js/news_data.js?v=2"></script>
+    <script src="../assets/js/news_data.js?v=4"></script>
     <script src="../assets/js/components.js?v=3"></script>
 </head>
 
@@ -148,6 +148,8 @@
             };
 
             const getCategory = (article) => {
+                const explicitCategory = String(article.category || '').trim();
+                if (explicitCategory) return explicitCategory;
                 const haystack = normalizeText(`${article.title || ''} ${article.content_text || ''}`);
                 if (['ehrung', 'pokal', 'auszeichnung'].some((keyword) => haystack.includes(keyword))) {
                     return 'Ehrungen';
@@ -177,12 +179,18 @@
                 const card = document.createElement('article');
                 const articleUrl = getArticleUrl(article);
                 const title = article.title || 'Vereinsmeldung';
-
-                card.className = 'subpage-news-list-item';
-                card.innerHTML = `
+                const mediaMarkup = article.hide_image ? '' : `
                     <a class="subpage-news-list-item__media${hasNewsImage(article) ? '' : ' is-placeholder'}" href="${articleUrl}" aria-label="Meldung \u00f6ffnen: ${escapeHtml(title)}">
                         <img src="${getImageUrl(article)}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
                     </a>
+                `;
+
+                card.className = 'subpage-news-list-item';
+                if (article.hide_image) {
+                    card.style.gridTemplateColumns = 'minmax(0, 1fr)';
+                }
+                card.innerHTML = `
+                    ${mediaMarkup}
                     <div class="subpage-news-list-item__body">
                         <div class="subpage-news-list-item__meta">
                             <span class="subpage-news-date-chip">${escapeHtml(article.date || 'Datum folgt')}</span>

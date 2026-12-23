@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Frohe Weihnachten</title>
+  <desc id="desc">Schlichtes, gezeichnetes Weihnachtsmotiv mit Tannenbaum und dem Schriftzug Frohe Weihnachten.</desc>
+  <defs>
+    <linearGradient id="winter-sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fbff"/>
+      <stop offset="1" stop-color="#dcebf7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#winter-sky)"/>
+  <path d="M0 755 C280 700 510 760 780 735 C1080 705 1320 725 1600 680 L1600 900 L0 900 Z" fill="#fff" opacity=".8"/>
+
+  <g fill="#fff" opacity=".9">
+    <circle cx="180" cy="188" r="8"/><circle cx="285" cy="290" r="5"/>
+    <circle cx="760" cy="170" r="7"/><circle cx="850" cy="720" r="6"/>
+    <circle cx="1310" cy="215" r="8"/><circle cx="1450" cy="340" r="5"/>
+    <circle cx="1170" cy="730" r="7"/><circle cx="220" cy="650" r="5"/>
+  </g>
+  <g fill="none" stroke="#0a1f4b" stroke-width="4" stroke-linecap="round" opacity=".45">
+    <path d="M240 390v24m-12-12h24m-20-8 16 16m0-16-16 16"/>
+    <path d="M1375 545v24m-12-12h24m-20-8 16 16m0-16-16 16"/>
+    <path d="M1260 120v18m-9-9h18m-15-6 12 12m0-12-12 12"/>
+  </g>
+
+  <g aria-hidden="true">
+    <path d="M500 174l15 33 36 4-27 24 8 35-32-18-32 18 8-35-27-24 36-4z" fill="#fff599" stroke="#0a1f4b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M500 254 365 445h75L330 610h340L560 445h75z" fill="#0a1f4b" stroke="#061938" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M500 254 410 430m90-176 91 176M370 440h260M340 600h320" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+    <path d="M477 610h46v75h-46z" fill="#0a1f4b"/>
+    <g fill="#fff599" stroke="#fff" stroke-width="4">
+      <circle cx="450" cy="395" r="12"/><circle cx="548" cy="418" r="12"/>
+      <circle cx="405" cy="520" r="12"/><circle cx="500" cy="485" r="12"/>
+      <circle cx="592" cy="532" r="12"/><circle cx="465" cy="570" r="12"/>
+    </g>
+  </g>
+
+  <g fill="#0a1f4b" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+    <text x="970" y="410" font-size="108">Frohe</text>
+    <text x="970" y="545" font-size="84">Weihnachten</text>
+  </g>
+  <path d="M780 595h380" stroke="#0a1f4b" stroke-width="5" stroke-linecap="round" opacity=".32"/>
+</svg>

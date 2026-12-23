@@ -21,7 +21,7 @@
     <link href="assets/css/shell.css" rel="stylesheet" />
     <link href="assets/css/homepage.css?v=12" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
-    <script src="assets/js/news_data.js"></script>
+    <script src="assets/js/news_data.js?v=4"></script>
         <script src="assets/js/components.js?v=3"></script>
         <script src="assets/js/cms_content.js?v=1" data-cms-src="assets/data/home.json" data-cms-page="home"></script>
         <script src="assets/js/cms_content.js?v=1" data-cms-src="assets/data/events.json" data-cms-page="termine"></script>
@@ -295,11 +295,18 @@
                     const articleExcerpt = createExcerpt(article.content_text);
                     const articleDate = article.date || 'Datum folgt';
                     const articleCategory = index === 0 ? 'Neu im Fokus' : 'Vereinsnews';
-
-                    articleEl.innerHTML = `
+                    const mediaMarkup = article.hide_image ? '' : `
                         <div class="home-news-card__media">
                             <img src="${fullImageUrl}" alt="${articleTitle}" loading="lazy" decoding="async" onerror="this.src='assets/images/news-placeholder.svg'">
                         </div>
+                    `;
+
+                    if (article.hide_image) {
+                        articleEl.style.gridTemplateColumns = 'minmax(0, 1fr)';
+                    }
+
+                    articleEl.innerHTML = `
+                        ${mediaMarkup}
                         <div class="home-news-card__body">
                             <div class="home-news-card__meta">
                                 <span class="home-date-chip" aria-label="Veröffentlichungsdatum">${articleDate}</span>

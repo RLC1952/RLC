@@ -50,6 +50,9 @@ def paragraphs(article):
 
 
 def image_markup(article):
+    if article.get('hide_image') is True:
+        return ''
+
     images = article.get('images') or []
     if not images:
         return f'<figure class="news-detail-figure"><img src="{PLACEHOLDER_IMAGE}" alt="" loading="eager" decoding="async"></figure>'
