@@ -409,9 +409,9 @@
             termine.sort((left, right) => parseEventDate(left.isoDate) - parseEventDate(right.isoDate));
 
             const upcomingTermine = termine.filter((eventItem) => parseEventDate(eventItem.isoDate) >= today);
-            const noticeTermine = (upcomingTermine.length > 0 ? upcomingTermine : termine).slice(0, 2);
-            const sidebarTermine = (upcomingTermine.length > 0 ? upcomingTermine : termine).slice(0, 3);
-            const drawerTermine = upcomingTermine.length > 0 ? upcomingTermine : termine;
+            const noticeTermine = upcomingTermine.slice(0, 2);
+            const sidebarTermine = upcomingTermine.slice(0, 3);
+            const drawerTermine = upcomingTermine;
 
             const noticeText = document.getElementById('sportabzeichen-notice-text');
             const drawerCount = document.getElementById('sportabzeichen-drawer-count');
